@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KIDWELY MedCore Polyclinic | abdullahpolyclinic.netlify.app</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #060d18;
+  --card: #0f2040;
+  --teal: #0ea5b0;
+  --teal2: #06d6a0;
+  --gold: #f4c05a;
+  --rose: #fb7185;
+  --sky: #38bdf8;
+  --green: #22c55e;
+  --red: #ef4444;
+  --white: #f0f6ff;
+  --muted: #6b8aad;
+  --gray: #94a3b8;
+  --border: rgba(14,165,176,.2);
+  --border2: rgba(14,165,176,.08);
+  --card-bg: #0f2040;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Outfit',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(14,165,176,.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 85% 100%, rgba(6,214,160,.08) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%, rgba(56,189,248,.05) 0%, transparent 70%);
+}
+
+/* ── HEADER ── */
+header {
+  position:sticky; top:0; z-index:100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2rem; height:68px;
+  background:rgba(6,13,24,.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  gap:1rem;
+}
+.logo { display:flex; align-items:center; gap:.75rem; flex-shrink:0; }
+.logo-icon {
+  width:40px; height:40px; border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem; box-shadow:0 0 20px rgba(14,165,176,.4);
+  flex-shrink:0;
+}
+.logo-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem; font-weight:700; color:var(--white);
+  white-space:nowrap; letter-spacing:.3px;
+}
+.logo-text .highlight { color:var(--teal2); }
+
+/* Nav tabs */
+.nav-tabs {
+  display:flex; gap:.2rem; flex-wrap:nowrap; overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-tabs::-webkit-scrollbar { display:none; }
+.nav-tab {
+  padding:.4rem .85rem; border-radius:8px; border:none;
+  background:transparent; color:var(--muted);
+  font-family:'Outfit',sans-serif; font-size:.82rem; font-weight:500;
+  cursor:pointer; transition:all .2s; white-space:nowrap;
+}
+.nav-tab:hover { color:var(--white); background:rgba(255,255,255,.06); }
+.nav-tab.active { color:var(--teal2); background:rgba(14,165,176,.15); }
+
+.header-badge {
+  display:flex; align-items:center; gap:.5rem;
+  padding:.3rem .85rem; border-radius:999px;
+  background:rgba(6,214,160,.1); border:1px solid rgba(6,214,160,.25);
+  font-size:.72rem; font-weight:600; color:var(--teal2);
+  flex-shrink:0;
+}
+.pulse-dot {
+  width:7px; height:7px; border-radius:50%; background:var(--teal2);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(6,214,160,.5)}
+  50%{opacity:.8;box-shadow:0 0 0 6px rgba(6,214,160,0)}
+}
+
+/* ── PAGES ── */
+.page { display:none; position:relative; z-index:1; }
+.page.active { display:block; }
+
+/* ── HOME HERO ── */
+.home-hero {
+  text-align:center;
+  padding:5rem 1.5rem 3rem;
+  max-width:800px; margin:0 auto;
+}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:.5rem;
+  margin-bottom:1.5rem;
+  padding:.4rem 1.2rem; border-radius:999px;
+  background:rgba(244,192,90,.08); border:1px solid rgba(244,192,90,.2);
+  font-size:.78rem; font-weight:600; color:var(--gold);
+  letter-spacing:.1em; text-transform:uppercase;
+}
+.home-hero h1 {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.4rem,6vw,4rem); font-weight:700; line-height:1.1;
+  margin-bottom:1rem;
+}
+.home-hero h1 em { color:var(--teal2); font-style:italic; }
+.home-hero p { color:var(--muted); font-size:1.05rem; line-height:1.75; margin-bottom:2.5rem; }
+.home-url { font-size:.82rem; color:var(--teal); margin-bottom:2rem; }
+
+.feature-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1rem; max-width:900px; margin:0 auto; padding:0 1.5rem 4rem;
+}
+.feature-card {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:18px; padding:1.75rem 1.25rem;
+  text-align:center; cursor:pointer; transition:all .22s;
+}
+.feature-card:hover {
+  transform:translateY(-4px); border-color:var(--teal);
+  box-shadow:0 12px 40px rgba(14,165,176,.2);
+}
+.feature-card .f-icon { font-size:2.4rem; margin-bottom:.75rem; display:block; }
+.feature-card h3 { font-size:1rem; font-weight:600; margin-bottom:.4rem; }
+.feature-card p { color:var(--muted); font-size:.8rem; line-height:1.5; }
+
+/* ── SECTION PAGES ── */
+.section-page {
+  max-width:1100px; margin:0 auto;
+  padding:2.5rem 1.5rem 4rem;
+}
+.section-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem; font-weight:700; margin-bottom:.4rem;
+}
+.section-sub { color:var(--muted); margin-bottom:2rem; font-size:.95rem; }
+
+/* Search */
+.search-wrap { position:relative; max-width:560px; margin-bottom:2rem; }
+.search-wrap input {
+  width:100%; padding:.85rem 3rem .85rem 1.2rem;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:12px; color:var(--white); font-size:.95rem;
+  font-family:'Outfit',sans-serif; outline:none; transition:border .2s;
+}
+.search-wrap input:focus { border-color:var(--teal); }
+.search-wrap input::placeholder { color:var(--muted); }
+.search-icon { position:absolute; right:1rem; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+
+/* Cards grid */
+.card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(275px,1fr)); gap:1.25rem; }
+.card {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:16px; padding:1.5rem; cursor:pointer; transition:all .22s;
+  position:relative; overflow:hidden;
+}
+.card::before {
+  content:''; position:absolute; inset:0; border-radius:16px;
+  background:linear-gradient(135deg,rgba(14,165,176,.08),transparent);
+  opacity:0; transition:opacity .2s;
+}
+.card:hover { transform:translateY(-3px); border-color:var(--teal); box-shadow:0 8px 30px rgba(14,165,176,.18); }
+.card:hover::before { opacity:1; }
+.card-icon { font-size:2rem; margin-bottom:.8rem; }
+.card h3 { font-size:1.05rem; font-weight:600; margin-bottom:.4rem; }
+.card p { color:var(--muted); font-size:.85rem; line-height:1.6; }
+.card-tag {
+  display:inline-block; margin-top:.75rem;
+  padding:.2rem .6rem; border-radius:6px;
+  font-size:.75rem; font-weight:600; letter-spacing:.04em;
+}
+.tag-green { background:rgba(34,197,94,.15); color:var(--green); }
+.tag-yellow { background:rgba(245,158,11,.15); color:var(--gold); }
+.tag-red { background:rgba(239,68,68,.15); color:var(--red); }
+.tag-blue { background:rgba(56,189,248,.15); color:var(--sky); }
+
+/* Modal */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:200;
+  background:rgba(5,12,24,.88); backdrop-filter:blur(10px);
+  align-items:center; justify-content:center; padding:1rem;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:20px; padding:2rem; max-width:560px; width:100%;
+  position:relative; animation:slideUp .3s ease;
+  max-height:90vh; overflow-y:auto;
+}
+.modal::-webkit-scrollbar { width:4px; }
+.modal::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+@keyframes slideUp { from{transform:translateY(20px);opacity:0} to{transform:translateY(0);opacity:1} }
+.modal-close {
+  position:absolute; top:1rem; right:1rem;
+  background:rgba(255,255,255,.08); border:none; border-radius:8px;
+  color:var(--muted); width:32px; height:32px; cursor:pointer;
+  font-size:1rem; display:flex; align-items:center; justify-content:center;
+  transition:all .15s;
+}
+.modal-close:hover { background:rgba(255,255,255,.15); color:var(--white); }
+.modal h2 { font-family:'Cormorant Garamond',serif; font-size:1.6rem; margin-bottom:1rem; }
+.modal-section { margin-bottom:1rem; }
+.modal-section h4 { color:var(--teal2); font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.07em; margin-bottom:.4rem; }
+.modal-section p { color:var(--muted); line-height:1.7; font-size:.92rem; }
+.modal-section ul { list-style:none; }
+.modal-section ul li { color:var(--muted); font-size:.9rem; padding:.2rem 0; display:flex; align-items:flex-start; gap:.5rem; }
+.modal-section ul li::before { content:'›'; color:var(--teal2); font-weight:700; flex-shrink:0; }
+
+/* Symptom checker */
+.symptom-btn {
+  padding:.4rem 1rem; border-radius:999px;
+  border:1px solid var(--border); background:transparent;
+  color:var(--muted); font-size:.83rem; cursor:pointer;
+  font-family:'Outfit',sans-serif; transition:all .18s;
+}
+.symptom-btn:hover { border-color:var(--teal); color:var(--white); }
+.symptom-btn.selected { background:rgba(14,165,176,.2); border-color:var(--teal); color:var(--teal2); font-weight:600; }
+.symptom-grid-wrap { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.5rem; }
+
+.check-btn {
+  padding:.75rem 2rem; border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  border:none; color:#060d18;
+  font-family:'Outfit',sans-serif; font-size:.95rem; font-weight:700;
+  cursor:pointer; transition:opacity .2s;
+}
+.check-btn:hover { opacity:.9; }
+
+.result-box {
+  display:none; margin-top:1.5rem; padding:1.25rem;
+  border-radius:14px; border:1px solid var(--border);
+  background:rgba(14,165,176,.06);
+}
+.result-box.show { display:block; animation:slideUp .3s ease; }
+.result-box h3 { font-size:1.05rem; margin-bottom:.75rem; color:var(--teal2); }
+.result-item { padding:.6rem 0; border-bottom:1px solid rgba(255,255,255,.05); }
+.result-item:last-child { border-bottom:none; }
+.result-item strong { color:var(--white); }
+.result-item span { display:block; color:var(--muted); font-size:.85rem; margin-top:.2rem; }
+.severity-bar { display:flex; gap:.2rem; margin-top:.4rem; }
+.severity-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.12); }
+.severity-dot.fill-low { background:var(--green); }
+.severity-dot.fill-med { background:var(--gold); }
+.severity-dot.fill-high { background:var(--red); }
+
+/* Drug table */
+.drug-table { width:100%; border-collapse:collapse; }
+.drug-table th {
+  text-align:left; padding:.7rem 1rem;
+  background:rgba(14,165,176,.1); color:var(--teal2);
+  font-size:.78rem; letter-spacing:.06em; text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.drug-table td {
+  padding:.8rem 1rem; color:var(--muted); font-size:.88rem;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.drug-table tr:hover td { background:rgba(255,255,255,.03); color:var(--white); cursor:pointer; }
+.drug-name { font-weight:600; color:var(--white) !important; }
+
+/* Anatomy */
+.anatomy-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+.anatomy-card {
+  background:var(--card); border:1px solid var(--border2);
+  border-radius:16px; padding:1.5rem; text-align:center; cursor:pointer; transition:all .22s;
+}
+.anatomy-card:hover { transform:translateY(-4px); border-color:var(--sky); box-shadow:0 8px 24px rgba(56,189,248,.15); }
+.anatomy-icon { font-size:3rem; margin-bottom:.75rem; display:block; }
+.anatomy-card h3 { font-size:1rem; font-weight:600; margin-bottom:.3rem; }
+.anatomy-card p { color:var(--muted); font-size:.8rem; }
+
+/* ── AI POLYCLINIC STYLES ── */
+.consult-wrap { max-width:860px; margin:0 auto; padding:0 1.5rem 4rem; }
+.consult-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:24px; overflow:hidden;
+  box-shadow:0 24px 80px rgba(0,0,0,.4);
+}
+.consult-header {
+  padding:1.75rem 2rem;
+  background:linear-gradient(135deg,rgba(14,165,176,.12),rgba(6,214,160,.06));
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; gap:1rem;
+}
+.consult-header-icon { font-size:1.8rem; }
+.consult-header-text h2 { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-weight:700; }
+.consult-header-text p { color:var(--muted); font-size:.875rem; margin-top:.2rem; }
+.consult-body { padding:2rem; }
+
+.form-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.25rem; }
+@media(max-width:600px){ .form-grid { grid-template-columns:1fr; } }
+
+.field label {
+  display:block; font-size:.78rem; font-weight:600;
+  color:var(--teal); text-transform:uppercase; letter-spacing:.07em; margin-bottom:.4rem;
+}
+.field input, .field select {
+  width:100%; padding:.7rem 1rem;
+  background:rgba(255,255,255,.04); border:1px solid var(--border);
+  border-radius:10px; color:var(--white);
+  font-family:'Outfit',sans-serif; font-size:.9rem; outline:none; transition:border .2s;
+}
+.field input:focus, .field select:focus {
+  border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,165,176,.12);
+}
+.field select option { background:#0c1a2e; }
+.field input::placeholder { color:var(--muted); }
+
+.tags-label {
+  font-size:.78rem; font-weight:600; color:var(--teal);
+  text-transform:uppercase; letter-spacing:.07em; margin-bottom:.6rem;
+}
+.tags-row { display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1.25rem; }
+.stag {
+  padding:.35rem .85rem; border-radius:999px;
+  border:1px solid var(--border); background:transparent;
+  color:var(--muted); font-size:.82rem; cursor:pointer;
+  font-family:'Outfit',sans-serif; transition:all .18s;
+}
+.stag:hover { border-color:var(--teal); color:var(--white); }
+.stag.on { background:rgba(14,165,176,.2); border-color:var(--teal); color:var(--teal2); font-weight:600; }
+
+.desc-label {
+  font-size:.78rem; font-weight:600; color:var(--teal);
+  text-transform:uppercase; letter-spacing:.07em; margin-bottom:.4rem;
+}
+.desc-area {
+  width:100%; min-height:130px; padding:1rem;
+  background:rgba(255,255,255,.04); border:1px solid var(--border);
+  border-radius:12px; color:var(--white);
+  font-family:'Outfit',sans-serif; font-size:.95rem; line-height:1.6;
+  outline:none; resize:vertical; transition:border .2s; margin-bottom:1.25rem;
+}
+.desc-area:focus { border-color:var(--teal); box-shadow:0 0 0 3px rgba(14,165,176,.12); }
+.desc-area::placeholder { color:var(--muted); }
+
+.meta-row { display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+.meta-row .field { flex:1; min-width:150px; }
+
+.submit-btn {
+  width:100%; padding:1rem;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  border:none; border-radius:12px; cursor:pointer;
+  font-family:'Outfit',sans-serif; font-size:1rem; font-weight:700;
+  color:#060d18; display:flex; align-items:center; justify-content:center; gap:.6rem;
+  transition:all .22s; box-shadow:0 4px 24px rgba(14,165,176,.3);
+  position:relative; overflow:hidden;
+}
+.submit-btn:hover { transform:translateY(-1px); box-shadow:0 8px 32px rgba(14,165,176,.4); }
+.submit-btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+.loading-wrap { display:none; padding:2.5rem; text-align:center; border-top:1px solid var(--border); }
+.loading-wrap.show { display:block; }
+.loader { display:inline-flex; gap:.4rem; align-items:center; margin-bottom:1rem; }
+.loader-dot { width:10px; height:10px; border-radius:50%; background:var(--teal); animation:bounce 1.2s infinite ease-in-out; }
+.loader-dot:nth-child(2) { animation-delay:.15s; background:var(--teal2); }
+.loader-dot:nth-child(3) { animation-delay:.3s; background:var(--sky); }
+@keyframes bounce { 0%,80%,100%{transform:scale(.8);opacity:.5} 40%{transform:scale(1.2);opacity:1} }
+.loading-text { color:var(--muted); font-size:.9rem; }
+.loading-step { font-size:.8rem; color:var(--muted); padding:.2rem 0; opacity:0; animation:fadeIn .5s forwards; }
+@keyframes fadeIn { to{opacity:1} }
+
+.report-wrap { display:none; border-top:1px solid var(--border); animation:slideUp .4s ease; }
+.report-wrap.show { display:block; }
+.report-header {
+  padding:1.5rem 2rem;
+  background:linear-gradient(135deg,rgba(6,214,160,.08),rgba(14,165,176,.05));
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;
+}
+.report-header h3 { font-family:'Cormorant Garamond',serif; font-size:1.4rem; }
+.severity-badge {
+  padding:.35rem .9rem; border-radius:999px;
+  font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+}
+.sev-low { background:rgba(6,214,160,.15); color:var(--teal2); border:1px solid rgba(6,214,160,.3); }
+.sev-moderate { background:rgba(244,192,90,.15); color:var(--gold); border:1px solid rgba(244,192,90,.3); }
+.sev-high { background:rgba(251,113,133,.15); color:var(--rose); border:1px solid rgba(251,113,133,.3); }
+.sev-critical { background:rgba(251,113,133,.25); color:#ff4466; border:1px solid rgba(251,113,133,.5); animation:flicker 1.5s infinite; }
+@keyframes flicker { 0%,100%{opacity:1} 50%{opacity:.7} }
+
+.report-body { padding:0 2rem 2rem; }
+.report-section {
+  margin-top:1.5rem; padding:1.25rem;
+  background:rgba(255,255,255,.025); border:1px solid var(--border2); border-radius:14px;
+}
+.report-section-head { display:flex; align-items:center; gap:.6rem; margin-bottom:.9rem; }
+.report-section-head .s-icon { font-size:1.2rem; }
+.report-section-head h4 { font-size:.8rem; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.09em; }
+.report-text { color:#c8d8f0; font-size:.93rem; line-height:1.8; white-space:pre-wrap; }
+
+.condition-list { display:flex; flex-direction:column; gap:.6rem; }
+.condition-item {
+  display:flex; align-items:flex-start; gap:.8rem;
+  padding:.8rem 1rem; border-radius:10px;
+  background:rgba(14,165,176,.06); border:1px solid var(--border2);
+}
+.condition-prob { flex-shrink:0; padding:.2rem .6rem; border-radius:6px; font-size:.72rem; font-weight:700; letter-spacing:.04em; }
+.prob-high { background:rgba(251,113,133,.2); color:var(--rose); }
+.prob-mod { background:rgba(244,192,90,.2); color:var(--gold); }
+.prob-low { background:rgba(107,138,173,.2); color:var(--muted); }
+.condition-name { font-weight:600; font-size:.93rem; }
+.condition-desc { color:var(--muted); font-size:.82rem; margin-top:.15rem; }
+
+.med-list { display:flex; flex-direction:column; gap:.6rem; }
+.med-item { padding:.9rem 1rem; border-radius:10px; background:rgba(56,189,248,.05); border:1px solid rgba(56,189,248,.12); }
+.med-name { font-weight:700; color:var(--sky); font-size:.95rem; }
+.med-detail { color:var(--muted); font-size:.82rem; margin-top:.25rem; line-height:1.6; }
+.med-warning { color:var(--gold); font-size:.78rem; margin-top:.3rem; }
+
+.lifestyle-list { list-style:none; }
+.lifestyle-list li { padding:.4rem 0; color:#c8d8f0; font-size:.9rem; display:flex; align-items:flex-start; gap:.6rem; border-bottom:1px solid var(--border2); }
+.lifestyle-list li:last-child { border-bottom:none; }
+.lifestyle-list li::before { content:'✦'; color:var(--teal2); font-size:.7rem; margin-top:.3rem; flex-shrink:0; }
+
+.urgency-box { margin-top:1.5rem; padding:1.1rem 1.25rem; border-radius:12px; display:flex; gap:.8rem; align-items:flex-start; }
+.urgency-low { background:rgba(6,214,160,.08); border:1px solid rgba(6,214,160,.2); }
+.urgency-moderate { background:rgba(244,192,90,.08); border:1px solid rgba(244,192,90,.2); }
+.urgency-high { background:rgba(251,113,133,.1); border:1px solid rgba(251,113,133,.3); }
+.urgency-critical { background:rgba(251,113,133,.15); border:1px solid rgba(251,113,133,.5); }
+.urgency-icon { font-size:1.4rem; flex-shrink:0; }
+.urgency-msg { font-size:.88rem; color:var(--white); line-height:1.6; }
+.urgency-msg strong { display:block; margin-bottom:.2rem; font-size:.95rem; }
+
+.action-row { display:flex; gap:.75rem; margin-top:1.5rem; flex-wrap:wrap; }
+.action-btn {
+  flex:1; min-width:140px; padding:.75rem 1rem;
+  border-radius:10px; border:1px solid var(--border);
+  background:rgba(255,255,255,.04); color:var(--white);
+  font-family:'Outfit',sans-serif; font-size:.85rem; font-weight:600;
+  cursor:pointer; transition:all .18s; text-align:center;
+}
+.action-btn:hover { background:rgba(14,165,176,.12); border-color:var(--teal); }
+.action-btn.primary { background:linear-gradient(135deg,rgba(14,165,176,.25),rgba(6,214,160,.15)); border-color:var(--teal); }
+
+.disclaimer {
+  margin-top:1.25rem; padding:.9rem 1rem; border-radius:10px;
+  background:rgba(244,192,90,.06); border:1px solid rgba(244,192,90,.15);
+  font-size:.78rem; color:#a8b8d0; line-height:1.6; display:flex; gap:.6rem;
+}
+
+.followup-wrap { display:none; padding:1.5rem 2rem; border-top:1px solid var(--border); }
+.followup-wrap.show { display:block; }
+.followup-label { font-size:.8rem; font-weight:600; color:var(--teal); text-transform:uppercase; letter-spacing:.07em; margin-bottom:.75rem; }
+.chat-history { max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:.75rem; margin-bottom:1rem; }
+.chat-history::-webkit-scrollbar { width:4px; }
+.chat-history::-webkit-scrollbar-thumb { background:var(--border); border-radius:2px; }
+.chat-bubble { max-width:85%; padding:.8rem 1.1rem; border-radius:14px; font-size:.88rem; line-height:1.65; }
+.bubble-user { align-self:flex-end; background:rgba(14,165,176,.2); border:1px solid rgba(14,165,176,.3); color:var(--white); border-bottom-right-radius:4px; }
+.bubble-doc { align-self:flex-start; background:rgba(255,255,255,.05); border:1px solid var(--border2); color:#c8d8f0; border-bottom-left-radius:4px; }
+.bubble-doc strong { color:var(--teal2); }
+.chat-input-row { display:flex; gap:.6rem; }
+.chat-input {
+  flex:1; padding:.7rem 1rem;
+  background:rgba(255,255,255,.04); border:1px solid var(--border);
+  border-radius:10px; color:var(--white);
+  font-family:'Outfit',sans-serif; font-size:.88rem; outline:none;
+}
+.chat-input:focus { border-color:var(--teal); }
+.chat-input::placeholder { color:var(--muted); }
+.chat-send {
+  padding:.7rem 1.2rem; border-radius:10px;
+  background:var(--teal); border:none; color:#060d18;
+  font-family:'Outfit',sans-serif; font-weight:700; font-size:.88rem; cursor:pointer;
+}
+.chat-send:hover { background:var(--teal2); }
+.chat-send:disabled { opacity:.5; cursor:not-allowed; }
+
+.error-box {
+  display:none; margin-top:1rem; padding:1rem 1.25rem;
+  border-radius:12px; background:rgba(251,113,133,.1);
+  border:1px solid rgba(251,113,133,.3); color:var(--rose); font-size:.88rem;
+}
+.error-box.show { display:block; }
+
+/* footer */
+footer {
+  position:relative; z-index:1;
+  text-align:center; padding:2rem 1rem;
+  border-top:1px solid var(--border); color:var(--muted); font-size:.82rem;
+}
+footer strong { color:var(--teal2); }
+
+@media(max-width:640px){
+  header { padding:0 1rem; }
+  .nav-tab { padding:.35rem .6rem; font-size:.75rem; }
+  .logo-text { font-size:.92rem; }
+  .consult-body, .report-body { padding:1.25rem; }
+  .report-header { padding:1rem 1.25rem; }
+  .followup-wrap { padding:1rem 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">⚕</div>
+    <div class="logo-text">KIDWELY <span class="highlight">MedCore</span> Polyclinic</div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home')">🏠 Home</button>
+    <button class="nav-tab" onclick="showPage('consult')">🩺 AI Doctor</button>
+    <button class="nav-tab" onclick="showPage('encyclopedia')">📚 Encyclopedia</button>
+    <button class="nav-tab" onclick="showPage('symptom')">🤒 Symptoms</button>
+    <button class="nav-tab" onclick="showPage('drugs')">💊 Drugs</button>
+    <button class="nav-tab" onclick="showPage('anatomy')">🫀 Anatomy</button>
+  </div>
+  <div class="header-badge"><div class="pulse-dot"></div>AI Online</div>
+</header>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="hero-eyebrow">⚕ abdullahpolyclinic.netlify.app</div>
+    <h1>Welcome to <em>KIDWELY</em><br/>MedCore Polyclinic</h1>
+    <p>Your complete AI-powered medical platform — get instant health consultations, explore diseases, check symptoms, look up medications, and learn human anatomy.</p>
+    <div class="home-url">🌐 abdullahpolyclinic.netlify.app</div>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card" onclick="showPage('consult')">
+      <span class="f-icon">🩺</span>
+      <h3>AI Doctor Consultation</h3>
+      <p>Describe your symptoms and get a full medical evaluation powered by AI</p>
+    </div>
+    <div class="feature-card" onclick="showPage('encyclopedia')">
+      <span class="f-icon">📚</span>
+      <h3>Health Encyclopedia</h3>
+      <p>Browse 12+ diseases with causes, symptoms and treatments</p>
+    </div>
+    <div class="feature-card" onclick="showPage('symptom')">
+      <span class="f-icon">🤒</span>
+      <h3>Symptom Checker</h3>
+      <p>Select your symptoms and get possible conditions instantly</p>
+    </div>
+    <div class="feature-card" onclick="showPage('drugs')">
+      <span class="f-icon">💊</span>
+      <h3>Drug Reference</h3>
+      <p>Look up medications, dosages, uses and side effects</p>
+    </div>
+    <div class="feature-card" onclick="showPage('anatomy')">
+      <span class="f-icon">🫀</span>
+      <h3>Anatomy Explorer</h3>
+      <p>Learn about organs, body systems and their functions</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ AI CONSULTATION ══════════ -->
+<div class="page" id="page-consult">
+  <div style="max-width:860px;margin:0 auto;padding:2.5rem 1.5rem 1.5rem;">
+    <h2 class="section-title">🩺 AI Doctor Consultation</h2>
+    <p class="section-sub">Describe your condition and our AI doctor will evaluate it and recommend treatment.</p>
+  </div>
+  <div class="consult-wrap">
+    <div class="consult-card">
+      <div class="consult-header">
+        <div class="consult-header-icon">🩺</div>
+        <div class="consult-header-text">
+          <h2>Patient Consultation Form</h2>
+          <p>Fill in your details — the more information you provide, the more accurate the analysis.</p>
+        </div>
+      </div>
+      <div class="consult-body">
+        <div class="form-grid">
+          <div class="field"><label>Your Name</label><input type="text" id="p-name" placeholder="e.g. Ahmed Al-Rashidi"/></div>
+          <div class="field"><label>Age</label><input type="number" id="p-age" placeholder="e.g. 32" min="1" max="120"/></div>
+          <div class="field"><label>Biological Sex</label>
+            <select id="p-sex">
+              <option value="">Select…</option>
+              <option>Male</option><option>Female</option>
+            </select>
+          </div>
+          <div class="field"><label>Weight (kg)</label><input type="number" id="p-weight" placeholder="e.g. 75"/></div>
+        </div>
+
+        <div class="tags-label">Quick Symptom Tags (select all that apply)</div>
+        <div class="tags-row" id="stags-row"></div>
+
+        <div class="meta-row">
+          <div class="field"><label>How long have you had symptoms?</label>
+            <select id="p-duration">
+              <option value="">Select duration…</option>
+              <option>Less than 24 hours</option><option>1–3 days</option>
+              <option>4–7 days</option><option>1–2 weeks</option>
+              <option>2–4 weeks</option><option>1–3 months</option>
+              <option>More than 3 months</option>
+            </select>
+          </div>
+          <div class="field"><label>Pain/Discomfort Level (1–10)</label>
+            <select id="p-pain">
+              <option value="">Select level…</option>
+              <option>1 – Barely noticeable</option><option>2–3 – Mild</option>
+              <option>4–5 – Moderate</option><option>6–7 – Significant</option>
+              <option>8–9 – Severe</option><option>10 – Worst imaginable</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:1.25rem;">
+          <label>Known Medical Conditions (if any)</label>
+          <input type="text" id="p-conditions" placeholder="e.g. Diabetes, Hypertension, None"/>
+        </div>
+        <div class="field" style="margin-bottom:1.25rem;">
+          <label>Drug Allergies</label>
+          <input type="text" id="p-allergies" placeholder="e.g. Penicillin, None"/>
+        </div>
+
+        <div class="desc-label">Describe Your Health Situation in Detail</div>
+        <textarea class="desc-area" id="p-desc" placeholder="Tell the AI doctor everything — when it started, where it hurts, what makes it better or worse, any other symptoms, recent travel, medications you've tried…"></textarea>
+
+        <!-- API KEY BOX -->
+        <div style="margin-bottom:1.25rem;padding:1rem 1.2rem;background:rgba(244,192,90,.06);border:1px solid rgba(244,192,90,.25);border-radius:12px;">
+          <div style="font-size:.75rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.5rem;">🔑 Anthropic API Key — Required to activate AI Doctor</div>
+          <div style="display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;">
+            <input type="password" id="api-key-input"
+              placeholder="sk-ant-api03-xxxxxxxxxx…"
+              style="flex:1;min-width:200px;padding:.65rem 1rem;background:rgba(255,255,255,.05);border:1px solid rgba(244,192,90,.3);border-radius:8px;color:var(--white);font-family:Outfit,sans-serif;font-size:.88rem;outline:none;"/>
+            <button onclick="var f=document.getElementById('api-key-input');f.type=f.type==='password'?'text':'password'"
+              style="padding:.65rem .9rem;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;color:var(--muted);cursor:pointer;font-size:1rem;flex-shrink:0;">👁</button>
+          </div>
+          <p style="font-size:.74rem;color:var(--muted);margin-top:.5rem;">
+            Get your free key at <a href="https://console.anthropic.com" target="_blank" style="color:var(--teal2);text-decoration:none;font-weight:600;">console.anthropic.com</a>
+            &nbsp;·&nbsp; Your key is <strong style="color:var(--white)">never stored or shared.</strong>
+          </p>
+        </div>
+
+        <button class="submit-btn" id="submit-btn" onclick="submitConsultation()">
+          <span>🩺 Analyze My Health Situation</span>
+        </button>
+        <div class="error-box" id="error-box"></div>
+      </div>
+
+      <div class="loading-wrap" id="loading-wrap">
+        <div class="loader">
+          <div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div>
+        </div>
+        <div class="loading-text">AI Doctor is reviewing your case…</div>
+        <div id="loading-steps"></div>
+      </div>
+
+      <div class="report-wrap" id="report-wrap">
+        <div class="report-header">
+          <h3>📋 Medical Consultation Report</h3>
+          <div class="severity-badge" id="sev-badge">Evaluating…</div>
+        </div>
+        <div class="report-body" id="report-body"></div>
+      </div>
+
+      <div class="followup-wrap" id="followup-wrap">
+        <div class="followup-label">💬 Ask the AI Doctor a Follow-up Question</div>
+        <div class="chat-history" id="chat-history"></div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chat-input" placeholder="Ask anything about your diagnosis…" onkeydown="if(event.key==='Enter')sendFollowup()"/>
+          <button class="chat-send" id="chat-send" onclick="sendFollowup()">Send ↑</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ENCYCLOPEDIA ══════════ -->
+<div class="page" id="page-encyclopedia">
+  <div class="section-page">
+    <h2 class="section-title">📚 Health Encyclopedia</h2>
+    <p class="section-sub">Browse common diseases and medical conditions with detailed information.</p>
+    <div class="search-wrap">
+      <input type="text" placeholder="Search diseases, conditions…" id="enc-search" oninput="filterCards()"/>
+      <span class="search-icon">🔍</span>
+    </div>
+    <div class="card-grid" id="enc-grid"></div>
+  </div>
+</div>
+
+<!-- ══════════ SYMPTOM CHECKER ══════════ -->
+<div class="page" id="page-symptom">
+  <div class="section-page">
+    <h2 class="section-title">🤒 Symptom Checker</h2>
+    <p class="section-sub">Select your symptoms to get possible conditions. <strong>Not a substitute for medical advice.</strong></p>
+    <div class="symptom-grid-wrap" id="symptom-grid"></div>
+    <button class="check-btn" onclick="checkSymptoms()">Analyze Symptoms</button>
+    <div class="result-box" id="result-box"></div>
+  </div>
+</div>
+
+<!-- ══════════ DRUG REFERENCE ══════════ -->
+<div class="page" id="page-drugs">
+  <div class="section-page">
+    <h2 class="section-title">💊 Drug Reference</h2>
+    <p class="section-sub">Search medications, dosages, and interactions.</p>
+    <div class="search-wrap">
+      <input type="text" placeholder="Search drug name…" id="drug-search" oninput="filterDrugs()"/>
+      <span class="search-icon">🔍</span>
+    </div>
+    <div style="overflow-x:auto;border:1px solid var(--border);border-radius:14px;">
+      <table class="drug-table">
+        <thead><tr><th>Drug Name</th><th>Class</th><th>Common Use</th><th>Dosage</th><th>Side Effects</th></tr></thead>
+        <tbody id="drug-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ANATOMY ══════════ -->
+<div class="page" id="page-anatomy">
+  <div class="section-page">
+    <h2 class="section-title">🫀 Anatomy Explorer</h2>
+    <p class="section-sub">Explore major body systems and organs with educational overviews.</p>
+    <div class="anatomy-grid" id="anatomy-grid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal(true)">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<footer>
+  <p>⚕️ <strong>KIDWELY MedCore Polyclinic</strong> · abdullahpolyclinic.netlify.app · For educational purposes only. Always consult a qualified healthcare professional.</p>
+</footer>
+
+<script>
+// ══════════ DATA ══════════
+const diseases = [
+  { icon:'🫁', name:'Pneumonia', category:'Respiratory', tag:'tag-yellow',
+    overview:'A lung infection causing inflammation in one or both lungs, filling air sacs with fluid.',
+    causes:'Bacteria (Streptococcus pneumoniae), viruses (influenza, COVID-19), or fungi.',
+    symptoms:['Chest pain when breathing','Cough with phlegm','Fever & chills','Shortness of breath','Fatigue'],
+    treatment:'Antibiotics (bacterial), antivirals (viral), rest, fluids, oxygen therapy if needed.' },
+  { icon:'❤️', name:'Hypertension', category:'Cardiovascular', tag:'tag-red',
+    overview:'Persistently elevated blood pressure (≥130/80 mmHg) that stresses the heart and vessels.',
+    causes:'Genetics, high salt diet, obesity, stress, sedentary lifestyle, kidney disease.',
+    symptoms:['Often asymptomatic','Headache','Blurred vision','Chest pain','Dizziness'],
+    treatment:'Lifestyle changes, ACE inhibitors, beta-blockers, diuretics, calcium channel blockers.' },
+  { icon:'🩸', name:'Type 2 Diabetes', category:'Metabolic', tag:'tag-yellow',
+    overview:'Insulin resistance causing chronic high blood glucose (hyperglycemia).',
+    causes:'Obesity, sedentary lifestyle, genetics, poor diet, age over 45.',
+    symptoms:['Frequent urination','Excessive thirst','Fatigue','Blurred vision','Slow wound healing'],
+    treatment:'Metformin, insulin therapy, diet modification, exercise, weight loss.' },
+  { icon:'🧠', name:'Migraine', category:'Neurological', tag:'tag-yellow',
+    overview:'A primary headache disorder with recurrent attacks of severe, pulsating head pain.',
+    causes:'Hormonal changes, stress, sleep disruption, certain foods, bright lights.',
+    symptoms:['Intense throbbing headache','Nausea & vomiting','Light sensitivity','Aura'],
+    treatment:'Triptans, NSAIDs, preventive medications (topiramate, propranolol).' },
+  { icon:'🤧', name:'Asthma', category:'Respiratory', tag:'tag-green',
+    overview:'Chronic airway inflammation causing recurring episodes of wheezing and breathlessness.',
+    causes:'Allergens, air pollution, exercise, infections, cold air.',
+    symptoms:['Wheezing','Shortness of breath','Chest tightness','Chronic cough'],
+    treatment:'Short-acting bronchodilators (albuterol), inhaled corticosteroids.' },
+  { icon:'🦴', name:'Osteoporosis', category:'Musculoskeletal', tag:'tag-red',
+    overview:'Progressive bone density loss increasing fracture risk, especially in older women.',
+    causes:'Estrogen deficiency, calcium/vitamin D deficiency, sedentary lifestyle.',
+    symptoms:['Back pain','Height loss','Stooped posture','Bone fractures from minor falls'],
+    treatment:'Bisphosphonates, calcium & vitamin D supplements, weight-bearing exercise.' },
+  { icon:'🫀', name:'Heart Failure', category:'Cardiovascular', tag:'tag-red',
+    overview:'The heart cannot pump enough blood to meet the body\'s needs.',
+    causes:'Coronary artery disease, hypertension, diabetes, cardiomyopathy.',
+    symptoms:['Breathlessness','Swollen legs','Fatigue','Rapid heartbeat','Persistent cough'],
+    treatment:'ACE inhibitors, beta-blockers, diuretics, SGLT2 inhibitors.' },
+  { icon:'🔬', name:'Anemia', category:'Hematology', tag:'tag-green',
+    overview:'Insufficient healthy red blood cells to carry adequate oxygen to body tissues.',
+    causes:'Iron deficiency, vitamin B12 deficiency, chronic disease, blood loss.',
+    symptoms:['Fatigue & weakness','Pale skin','Shortness of breath','Dizziness'],
+    treatment:'Iron/vitamin supplements, dietary changes, treating underlying cause.' },
+  { icon:'🌡️', name:'Tuberculosis', category:'Infectious', tag:'tag-red',
+    overview:'A contagious bacterial infection primarily affecting the lungs.',
+    causes:'Mycobacterium tuberculosis, spread through airborne droplets.',
+    symptoms:['Persistent cough (3+ weeks)','Coughing blood','Night sweats','Weight loss','Fever'],
+    treatment:'6-month antibiotic regimen (RIPE: Rifampin, Isoniazid, Pyrazinamide, Ethambutol).' },
+  { icon:'🦋', name:'Lupus (SLE)', category:'Autoimmune', tag:'tag-yellow',
+    overview:'A chronic autoimmune disease where the immune system attacks its own tissues.',
+    causes:'Genetic predisposition, UV light, infections, certain medications.',
+    symptoms:['Butterfly rash on face','Joint pain','Fatigue','Kidney problems'],
+    treatment:'NSAIDs, antimalarials (hydroxychloroquine), corticosteroids.' },
+  { icon:'🧬', name:'Celiac Disease', category:'Gastroenterology', tag:'tag-green',
+    overview:'Autoimmune reaction to gluten causing damage to the small intestine lining.',
+    causes:'Genetic predisposition (HLA-DQ2/DQ8 genes) triggered by gluten ingestion.',
+    symptoms:['Bloating','Diarrhea','Abdominal pain','Weight loss','Iron deficiency anemia'],
+    treatment:'Strict gluten-free diet for life.' },
+  { icon:'🩺', name:'Hypothyroidism', category:'Endocrine', tag:'tag-yellow',
+    overview:'Underactive thyroid gland producing insufficient thyroid hormones.',
+    causes:'Hashimoto\'s thyroiditis, iodine deficiency, radiation therapy.',
+    symptoms:['Fatigue','Weight gain','Cold intolerance','Depression','Constipation'],
+    treatment:'Levothyroxine (T4 replacement therapy), regular TSH monitoring.' },
+];
+
+const symptoms = ['Fever','Cough','Headache','Fatigue','Nausea','Chest Pain','Shortness of Breath',
+  'Dizziness','Joint Pain','Sore Throat','Back Pain','Abdominal Pain','Vomiting','Rash','Night Sweats',
+  'Weight Loss','Vision Changes','Swelling','Palpitations','Muscle Weakness'];
+
+const symptomMap = {
+  'Fever,Cough':[{name:'Pneumonia',prob:'High',note:'Possible bacterial/viral lung infection'},{name:'Influenza',prob:'High',note:'Classic flu presentation'}],
+  'Chest Pain,Shortness of Breath':[{name:'Heart Failure',prob:'Moderate-High',note:'Seek immediate care'},{name:'Pneumonia',prob:'Moderate',note:'Rule out cardiac causes'}],
+  'Headache,Nausea':[{name:'Migraine',prob:'High',note:'Common migraine pattern'},{name:'Tension headache',prob:'Moderate',note:'Stress-related'}],
+  'Fatigue,Weight Loss,Night Sweats':[{name:'Tuberculosis',prob:'Moderate',note:'Classic TB triad'},{name:'Lymphoma',prob:'Low-Moderate',note:'Requires investigation'}],
+  'Fatigue,Weight Gain':[{name:'Hypothyroidism',prob:'High',note:'Common thyroid disorder'},{name:'Type 2 Diabetes',prob:'Moderate',note:'Consider blood glucose test'}],
+  default:[{name:'Common Cold',prob:'Moderate',note:'Viral upper respiratory infection'},{name:'Stress / Anxiety',prob:'Moderate',note:'Psychosomatic symptoms possible'}]
+};
+
+const drugs = [
+  {name:'Amoxicillin',cls:'Antibiotic (Penicillin)',use:'Bacterial infections',dose:'250–500 mg TID',side:'Diarrhea, rash, nausea'},
+  {name:'Metformin',cls:'Biguanide (Antidiabetic)',use:'Type 2 Diabetes',dose:'500–2000 mg/day',side:'GI upset, lactic acidosis (rare)'},
+  {name:'Lisinopril',cls:'ACE Inhibitor',use:'Hypertension, Heart Failure',dose:'5–40 mg/day',side:'Dry cough, hyperkalemia'},
+  {name:'Atorvastatin',cls:'Statin',use:'High cholesterol',dose:'10–80 mg/day',side:'Myalgia, liver enzyme elevation'},
+  {name:'Omeprazole',cls:'Proton Pump Inhibitor',use:'GERD, peptic ulcer',dose:'20–40 mg/day',side:'Headache, abdominal pain'},
+  {name:'Levothyroxine',cls:'Thyroid hormone',use:'Hypothyroidism',dose:'25–200 mcg/day',side:'Palpitations if overdosed'},
+  {name:'Salbutamol',cls:'Beta-2 Agonist',use:'Asthma, COPD',dose:'100–200 mcg PRN',side:'Tremor, tachycardia'},
+  {name:'Ibuprofen',cls:'NSAID',use:'Pain, inflammation, fever',dose:'200–800 mg TID',side:'GI bleeding, renal impairment'},
+  {name:'Amlodipine',cls:'Calcium Channel Blocker',use:'Hypertension, angina',dose:'5–10 mg/day',side:'Peripheral edema, flushing'},
+  {name:'Aspirin (low-dose)',cls:'Antiplatelet / NSAID',use:'Cardiovascular prevention',dose:'75–100 mg/day',side:'GI irritation, bleeding risk'},
+  {name:'Furosemide',cls:'Loop Diuretic',use:'Heart failure, edema',dose:'20–80 mg/day',side:'Hypokalemia, dehydration'},
+  {name:'Hydroxychloroquine',cls:'Antimalarial / DMARD',use:'Lupus, Rheumatoid Arthritis',dose:'200–400 mg/day',side:'Retinal toxicity (long-term)'},
+  {name:'Paracetamol',cls:'Analgesic / Antipyretic',use:'Pain, fever',dose:'500–1000 mg Q4-6H',side:'Hepatotoxicity in overdose'},
+  {name:'Rifampicin',cls:'Antibiotic (Rifamycin)',use:'Tuberculosis',dose:'10 mg/kg/day',side:'Orange discoloration of body fluids'},
+];
+
+const organs = [
+  {icon:'🫀',name:'Heart',system:'Cardiovascular',
+    overview:'A muscular organ pumping blood throughout the body via two circuits — pulmonary and systemic.',
+    functions:['Pumps oxygenated blood to the body','Returns deoxygenated blood to the lungs','Maintains blood pressure','Regulates heart rate via electrical conduction'],
+    facts:'Beats ~100,000 times/day. The left ventricle has the thickest wall to generate systemic pressure.'},
+  {icon:'🫁',name:'Lungs',system:'Respiratory',
+    overview:'Paired organs responsible for gas exchange — oxygen intake and carbon dioxide expulsion.',
+    functions:['Gas exchange at alveoli','Regulate blood pH','Produce surfactant (type II pneumocytes)','Filter small blood clots'],
+    facts:'~300 million alveoli with a total surface area of ~70 m² — the size of a tennis court.'},
+  {icon:'🧠',name:'Brain',system:'Nervous',
+    overview:'The control center of the body, processing sensory information and coordinating movement.',
+    functions:['Higher cognitive functions','Motor & sensory processing','Autonomic regulation','Memory & emotion (limbic system)'],
+    facts:'Contains ~86 billion neurons. The cerebral cortex is responsible for consciousness and thought.'},
+  {icon:'🟤',name:'Liver',system:'Hepatic/Digestive',
+    overview:'The largest internal organ, performing over 500 essential functions including detoxification.',
+    functions:['Detoxification of blood','Bile production for digestion','Protein synthesis (albumin, clotting factors)','Glycogen storage'],
+    facts:'One of the few organs that can regenerate. Can function with only 25% of its mass.'},
+  {icon:'🫘',name:'Kidneys',system:'Renal/Urinary',
+    overview:'Paired bean-shaped organs that filter blood, regulate fluid balance, and produce urine.',
+    functions:['Filter ~180 L of blood/day','Regulate electrolytes','Control blood pressure (RAAS)','Erythropoietin production'],
+    facts:'Each kidney contains ~1 million nephrons — the functional filtration units.'},
+  {icon:'🟡',name:'Pancreas',system:'Endocrine/Digestive',
+    overview:'A mixed-function gland producing digestive enzymes (exocrine) and hormones (endocrine).',
+    functions:['Insulin production (beta cells)','Glucagon production (alpha cells)','Digestive enzyme secretion','Bicarbonate secretion'],
+    facts:'Islets of Langerhans make up only 2% of the pancreas but regulate blood glucose systemically.'},
+  {icon:'⚪',name:'Stomach',system:'Digestive',
+    overview:'A muscular sac that mechanically and chemically digests food before passing it to the small intestine.',
+    functions:['Mechanical churning (peristalsis)','HCl production (parietal cells)','Pepsinogen secretion','Intrinsic factor for B12 absorption'],
+    facts:'Stomach acid (pH 1.5–3.5) can dissolve metal. Lining replaces itself every 3–5 days.'},
+  {icon:'🩷',name:'Skin',system:'Integumentary',
+    overview:'The largest organ of the body, acting as a physical barrier and sensory interface.',
+    functions:['Physical barrier against pathogens','Temperature regulation','Vitamin D synthesis','Sensory reception'],
+    facts:'~1.7 m² in adults. Comprises three layers: epidermis, dermis, and hypodermis.'},
+];
+
+// ══════════ NAVIGATION ══════════
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const tabs = ['home','consult','encyclopedia','symptom','drugs','anatomy'];
+  document.querySelectorAll('.nav-tab')[tabs.indexOf(id)]?.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══════════ ENCYCLOPEDIA ══════════
+function renderEncyclopedia() {
+  document.getElementById('enc-grid').innerHTML = diseases.map((d,i) => `
+    <div class="card" onclick="openModal('disease',${i})">
+      <div class="card-icon">${d.icon}</div>
+      <h3>${d.name}</h3>
+      <p>${d.overview.substring(0,90)}…</p>
+      <span class="card-tag ${d.tag}">${d.category}</span>
+    </div>`).join('');
+}
+function filterCards() {
+  const q = document.getElementById('enc-search').value.toLowerCase();
+  document.querySelectorAll('#enc-grid .card').forEach((c,i) => {
+    const d = diseases[i];
+    c.style.display = (d.name.toLowerCase().includes(q)||d.category.toLowerCase().includes(q)) ? '':'none';
+  });
+}
+
+// ══════════ SYMPTOMS ══════════
+function renderSymptoms() {
+  document.getElementById('symptom-grid').innerHTML = symptoms.map(s =>
+    `<button class="symptom-btn" onclick="this.classList.toggle('selected')">${s}</button>`).join('');
+}
+function checkSymptoms() {
+  const sel = [...document.querySelectorAll('.symptom-btn.selected')].map(b=>b.textContent);
+  const box = document.getElementById('result-box');
+  if(!sel.length){box.classList.remove('show');return;}
+  let res=null;
+  for(const k of Object.keys(symptomMap)){
+    if(k==='default')continue;
+    if(k.split(',').every(x=>sel.includes(x))){res=symptomMap[k];break;}
+  }
+  if(!res)res=symptomMap.default;
+  const lv={'High':'fill-high fill-high fill-high fill-med fill-low','Moderate-High':'fill-high fill-high fill-med fill-low fill-low','Moderate':'fill-med fill-med fill-low fill-low fill-low','Low-Moderate':'fill-med fill-low fill-low fill-low fill-low'};
+  box.innerHTML=`<h3>🔍 Possible Conditions for: ${sel.join(', ')}</h3>`+
+    res.map(r=>{
+      const dots=(lv[r.prob]||'fill-low fill-low fill-low fill-low fill-low').split(' ').map(c=>`<div class="severity-dot ${c}"></div>`).join('');
+      return`<div class="result-item"><strong>${r.name}</strong><span>${r.note}</span><div class="severity-bar">${dots}</div><span style="font-size:.75rem;color:var(--muted)">Likelihood: ${r.prob}</span></div>`;
+    }).join('')+`<p style="margin-top:1rem;font-size:.8rem;color:var(--muted)">⚠️ This is not a diagnosis. Please consult a licensed healthcare professional.</p>`;
+  box.classList.add('show');
+}
+
+// ══════════ DRUGS ══════════
+function renderDrugs() {
+  document.getElementById('drug-body').innerHTML = drugs.map((d,i)=>`
+    <tr onclick="openModal('drug',${i})">
+      <td class="drug-name">${d.name}</td><td>${d.cls}</td>
+      <td>${d.use}</td><td>${d.dose}</td><td>${d.side}</td>
+    </tr>`).join('');
+}
+function filterDrugs() {
+  const q=document.getElementById('drug-search').value.toLowerCase();
+  document.querySelectorAll('#drug-body tr').forEach((r,i)=>{
+    const d=drugs[i];
+    r.style.display=(d.name.toLowerCase().includes(q)||d.cls.toLowerCase().includes(q)||d.use.toLowerCase().includes(q))?'':'none';
+  });
+}
+
+// ══════════ ANATOMY ══════════
+function renderAnatomy() {
+  document.getElementById('anatomy-grid').innerHTML = organs.map((o,i)=>`
+    <div class="anatomy-card" onclick="openModal('organ',${i})">
+      <span class="anatomy-icon">${o.icon}</span>
+      <h3>${o.name}</h3>
+      <p>${o.system} System</p>
+    </div>`).join('');
+}
+
+// ══════════ MODAL ══════════
+function openModal(type, i) {
+  let html='';
+  if(type==='disease'){
+    const d=diseases[i];
+    html=`<h2>${d.icon} ${d.name}</h2>
+      <div class="modal-section"><h4>Overview</h4><p>${d.overview}</p></div>
+      <div class="modal-section"><h4>Causes</h4><p>${d.causes}</p></div>
+      <div class="modal-section"><h4>Symptoms</h4><ul>${d.symptoms.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+      <div class="modal-section"><h4>Treatment</h4><p>${d.treatment}</p></div>`;
+  } else if(type==='drug'){
+    const d=drugs[i];
+    html=`<h2>💊 ${d.name}</h2>
+      <div class="modal-section"><h4>Drug Class</h4><p>${d.cls}</p></div>
+      <div class="modal-section"><h4>Primary Use</h4><p>${d.use}</p></div>
+      <div class="modal-section"><h4>Typical Dosage</h4><p>${d.dose}</p></div>
+      <div class="modal-section"><h4>Side Effects</h4><p>${d.side}</p></div>
+      <p style="margin-top:1rem;font-size:.8rem;color:var(--muted)">⚠️ Always follow prescriber instructions. Do not self-medicate.</p>`;
+  } else if(type==='organ'){
+    const o=organs[i];
+    html=`<h2>${o.icon} ${o.name}</h2>
+      <div class="modal-section"><h4>System</h4><p>${o.system}</p></div>
+      <div class="modal-section"><h4>Overview</h4><p>${o.overview}</p></div>
+      <div class="modal-section"><h4>Key Functions</h4><ul>${o.functions.map(f=>`<li>${f}</li>`).join('')}</ul></div>
+      <div class="modal-section"><h4>Did You Know?</h4><p>${o.facts}</p></div>`;
+  }
+  document.getElementById('modal-body').innerHTML=html;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(e){
+  if(e===true||e.target===document.getElementById('modal'))
+    document.getElementById('modal').classList.remove('open');
+}
+
+// ══════════ AI CONSULTATION ══════════
+const STAGS=['Fever','Cough','Headache','Fatigue','Nausea','Vomiting','Chest Pain',
+  'Shortness of Breath','Dizziness','Sore Throat','Abdominal Pain','Back Pain',
+  'Joint Pain','Muscle Aches','Rash','Night Sweats','Weight Loss','Swelling',
+  'Diarrhea','Constipation','Blurred Vision','Palpitations','Runny Nose',
+  'Loss of Appetite','Frequent Urination'];
+
+const stagsRow=document.getElementById('stags-row');
+STAGS.forEach(t=>{
+  const b=document.createElement('button');
+  b.className='stag'; b.textContent=t;
+  b.onclick=()=>b.classList.toggle('on');
+  stagsRow.appendChild(b);
+});
+
+let conversationHistory=[], patientProfile={};
+
+const lsteps=['Reviewing patient profile…','Cross-referencing symptoms…',
+  'Evaluating possible conditions…','Consulting medication database…',
+  'Assessing urgency level…','Preparing your report…'];
+
+function animateLoadingSteps(){
+  const c=document.getElementById('loading-steps'); c.innerHTML='';
+  lsteps.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='loading-step'; d.style.animationDelay=`${i*.7}s`; d.textContent=`• ${s}`;
+    c.appendChild(d);
+  });
+}
+
+async function submitConsultation(){
+  const name=document.getElementById('p-name').value.trim()||'Patient';
+  const age=document.getElementById('p-age').value.trim();
+  const sex=document.getElementById('p-sex').value;
+  const weight=document.getElementById('p-weight').value.trim();
+  const duration=document.getElementById('p-duration').value;
+  const pain=document.getElementById('p-pain').value;
+  const conditions=document.getElementById('p-conditions').value.trim();
+  const allergies=document.getElementById('p-allergies').value.trim();
+  const desc=document.getElementById('p-desc').value.trim();
+  const tags=[...document.querySelectorAll('.stag.on')].map(b=>b.textContent);
+
+  const err=document.getElementById('error-box'); err.classList.remove('show');
+  if(!desc&&tags.length===0){err.textContent='⚠ Please describe your symptoms or select at least one symptom tag.';err.classList.add('show');return;}
+
+  patientProfile={name,age,sex,weight,duration,pain,conditions,allergies,desc,tags};
+  document.getElementById('submit-btn').disabled=true;
+  document.getElementById('loading-wrap').classList.add('show');
+  document.getElementById('report-wrap').classList.remove('show');
+  document.getElementById('followup-wrap').classList.remove('show');
+  animateLoadingSteps();
+
+  const userMsg=`You are a senior clinical physician conducting a medical consultation. A patient has submitted the following health information. Provide a thorough, structured medical evaluation.
+
+PATIENT PROFILE:
+- Name: ${name}
+- Age: ${age||'Not provided'}
+- Sex: ${sex||'Not provided'}
+- Weight: ${weight?weight+' kg':'Not provided'}
+- Symptom Duration: ${duration||'Not specified'}
+- Pain Level: ${pain||'Not specified'}
+- Known Medical Conditions: ${conditions||'None reported'}
+- Drug Allergies: ${allergies||'None reported'}
+- Selected Symptom Tags: ${tags.length>0?tags.join(', '):'None selected'}
+- Patient's Description: ${desc||'Not provided'}
+
+INSTRUCTIONS — respond ONLY in this exact JSON format (no markdown, no extra text):
+{
+  "severity": "Low|Moderate|High|Critical",
+  "summary": "2-3 sentence clinical summary of the patient's presentation",
+  "conditions": [
+    {"name": "Condition Name", "probability": "High|Moderate|Low", "explanation": "Brief clinical reasoning"}
+  ],
+  "medications": [
+    {"name": "Drug Name", "dose": "Dosage & frequency", "purpose": "Why this medication", "warning": "Key precaution"}
+  ],
+  "lifestyle": ["Lifestyle recommendation 1", "Lifestyle recommendation 2"],
+  "urgency": "How urgently the patient should see a doctor in person",
+  "urgencyLevel": "Low|Moderate|High|Critical",
+  "redFlags": "Red flag symptoms requiring immediate ER visit",
+  "followUpTests": "Recommended lab tests or investigations",
+  "doctorSpecialty": "Which specialist to see if needed"
+}`;
+
+  conversationHistory=[{role:'user',content:userMsg}];
+
+  try {
+    const report=await callClaude(conversationHistory);
+    conversationHistory.push({role:'assistant',content:report});
+    renderReport(report,patientProfile);
+  } catch(e){
+    document.getElementById('loading-wrap').classList.remove('show');
+    err.textContent='⚠ Could not reach the AI doctor. Please try again.';
+    err.classList.add('show');
+    document.getElementById('submit-btn').disabled=false;
+  }
+}
+
+async function callClaude(messages){
+  const apiKey = (document.getElementById('api-key-input').value || '').trim();
+  if(!apiKey){
+    document.getElementById('loading-wrap').classList.remove('show');
+    document.getElementById('submit-btn').disabled=false;
+    const e=document.getElementById('error-box');
+    e.textContent='⚠ Please enter your Anthropic API key above to activate the AI Doctor.';
+    e.classList.add('show');
+    throw new Error('No API key');
+  }
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version':'2023-06-01',
+      'anthropic-dangerous-direct-browser-access':'true'
+    },
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1800,
+      system:'You are a highly experienced clinical physician providing structured medical consultations. Always respond in valid JSON as instructed. Be thorough, accurate, and patient-friendly.',
+      messages
+    })
+  });
+  if(!res.ok){
+    const errData = await res.json().catch(()=>({}));
+    throw new Error(errData.error?.message || 'API error ' + res.status);
+  }
+  const data=await res.json();
+  return data.content[0].text;
+}
+
+function renderReport(raw,p){
+  document.getElementById('loading-wrap').classList.remove('show');
+  document.getElementById('submit-btn').disabled=false;
+  let data;
+  try{const c=raw.replace(/```json|```/g,'').trim();data=JSON.parse(c);}
+  catch(e){data={severity:'Unknown',summary:raw,conditions:[],medications:[],lifestyle:[],urgency:'Please consult a doctor.',urgencyLevel:'Moderate',redFlags:'',followUpTests:'',doctorSpecialty:''};}
+
+  const badge=document.getElementById('sev-badge');
+  badge.textContent=`Severity: ${data.severity}`; badge.className='severity-badge';
+  const sm={Low:'sev-low',Moderate:'sev-moderate',High:'sev-high',Critical:'sev-critical'};
+  badge.classList.add(sm[data.severity]||'sev-moderate');
+
+  const um={Low:'urgency-low',Moderate:'urgency-moderate',High:'urgency-high',Critical:'urgency-critical'};
+  const ui={Low:'✅',Moderate:'⚠️',High:'🚨',Critical:'🆘'};
+
+  document.getElementById('report-body').innerHTML=`
+    <div class="report-section">
+      <div class="report-section-head"><span class="s-icon">📝</span><h4>Clinical Summary</h4></div>
+      <p class="report-text">${data.summary||''}</p>
+    </div>
+    <div class="report-section">
+      <div class="report-section-head"><span class="s-icon">🔬</span><h4>Possible Conditions</h4></div>
+      <div class="condition-list">
+        ${(data.conditions||[]).map(c=>`
+          <div class="condition-item">
+            <span class="condition-prob ${c.probability==='High'?'prob-high':c.probability==='Moderate'?'prob-mod':'prob-low'}">${c.probability}</span>
+            <div><div class="condition-name">${c.name}</div><div class="condition-desc">${c.explanation}</div></div>
+          </div>`).join('')}
+      </div>
+    </div>
+    <div class="report-section">
+      <div class="report-section-head"><span class="s-icon">💊</span><h4>Recommended Medications</h4></div>
+      <div class="med-list">
+        ${(data.medications||[]).map(m=>`
+          <div class="med-item">
+            <div class="med-name">💊 ${m.name}</div>
+            <div class="med-detail"><strong>Dose:</strong> ${m.dose}<br/><strong>Purpose:</strong> ${m.purpose}</div>
+            ${m.warning?`<div class="med-warning">⚠ ${m.warning}</div>`:''}
+          </div>`).join('')}
+      </div>
+    </div>
+    ${data.lifestyle&&data.lifestyle.length?`
+    <div class="report-section">
+      <div class="report-section-head"><span class="s-icon">🌿</span><h4>Lifestyle Recommendations</h4></div>
+      <ul class="lifestyle-list">${data.lifestyle.map(l=>`<li>${l}</li>`).join('')}</ul>
+    </div>`:''}
+    ${data.followUpTests?`
+    <div class="report-section">
+      <div class="report-section-head"><span class="s-icon">🧪</span><h4>Recommended Tests & Investigations</h4></div>
+      <p class="report-text">${data.followUpTests}</p>
+    </div>`:''}
+    ${data.doctorSpecialty?`
+    <div class="report-section">
+      <div class="report-section-head"><span class="s-icon">👨‍⚕️</span><h4>Specialist to Consult</h4></div>
+      <p class="report-text">${data.doctorSpecialty}</p>
+    </div>`:''}
+    ${data.redFlags?`
+    <div class="report-section" style="border-color:rgba(251,113,133,.2);background:rgba(251,113,133,.04)">
+      <div class="report-section-head"><span class="s-icon">🚩</span><h4>Red Flag Symptoms — Seek ER Immediately If…</h4></div>
+      <p class="report-text" style="color:#fca5a5">${data.redFlags}</p>
+    </div>`:''}
+    <div class="urgency-box ${um[data.urgencyLevel]||'urgency-moderate'}">
+      <div class="urgency-icon">${ui[data.urgencyLevel]||'⚠️'}</div>
+      <div class="urgency-msg"><strong>Urgency: ${data.urgencyLevel}</strong>${data.urgency}</div>
+    </div>
+    <div class="action-row">
+      <button class="action-btn primary" onclick="document.getElementById('followup-wrap').classList.add('show');document.getElementById('chat-input').focus()">💬 Ask Follow-up</button>
+      <button class="action-btn" onclick="startNew()">🔄 New Consultation</button>
+      <button class="action-btn" onclick="window.print()">🖨 Print Report</button>
+    </div>
+    <div class="disclaimer">
+      <span>⚠️</span>
+      <span>This AI consultation is for <strong>educational and informational purposes only</strong>. It is not a substitute for professional medical diagnosis or treatment. Always consult a licensed physician before starting any medication. | <strong>KIDWELY MedCore Polyclinic</strong> · abdullahpolyclinic.netlify.app</span>
+    </div>`;
+
+  document.getElementById('report-wrap').classList.add('show');
+  document.getElementById('followup-wrap').classList.add('show');
+  document.getElementById('report-wrap').scrollIntoView({behavior:'smooth',block:'start'});
+  addBubble('doc',`Hello ${p.name}! I've reviewed your case. Feel free to ask me anything about your diagnosis or any other health concerns.`);
+}
+
+function addBubble(who,text){
+  const h=document.getElementById('chat-history');
+  const d=document.createElement('div');
+  d.className=`chat-bubble bubble-${who}`;
+  d.innerHTML=who==='doc'?`<strong>🩺 AI Doctor</strong><br/>${text}`:text;
+  h.appendChild(d); h.scrollTop=h.scrollHeight;
+}
+
+async function sendFollowup(){
+  const input=document.getElementById('chat-input');
+  const msg=input.value.trim(); if(!msg)return;
+  addBubble('user',msg); input.value='';
+  const btn=document.getElementById('chat-send'); btn.disabled=true; btn.textContent='…';
+  const fp=`The patient ${patientProfile.name} (age ${patientProfile.age}, ${patientProfile.sex}) has a follow-up question: "${msg}"\n\nRespond as their doctor — helpful, clear, and concise. Plain text only, no JSON.`;
+  conversationHistory.push({role:'user',content:fp});
+  try{
+    const reply=await callClaude(conversationHistory);
+    conversationHistory.push({role:'assistant',content:reply});
+    addBubble('doc',reply.replace(/\n/g,'<br/>'));
+  }catch(e){addBubble('doc','Sorry, I couldn\'t process that. Please try again.');}
+  btn.disabled=false; btn.textContent='Send ↑';
+}
+
+function startNew(){
+  ['p-name','p-age','p-sex','p-weight','p-duration','p-pain','p-conditions','p-allergies','p-desc']
+    .forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('.stag.on').forEach(t=>t.classList.remove('on'));
+  document.getElementById('report-wrap').classList.remove('show');
+  document.getElementById('followup-wrap').classList.remove('show');
+  document.getElementById('chat-history').innerHTML='';
+  conversationHistory=[];
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ══════════ INIT ══════════
+renderEncyclopedia();
+renderSymptoms();
+renderDrugs();
+renderAnatomy();
+</script>
+</body>
+</html>
